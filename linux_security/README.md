@@ -9,7 +9,7 @@ First module of the Holberton School Cybersecurity specialization. Its goal is *
 | # | Project | What it covers | Folder | Learning |
 | :-: | :--- | :--- | :--- | :--- |
 | **P1** | Linux Fundamentals & Security Baseline | FHS, rwx permissions, octal/symbolic, SUID/SGID/Sticky, `find`, `grep`, `chattr`, sudo least privilege, logrotate | [1x00_linux_fundamentals](./1x00_linux_fundamentals) | [learning_M1_P1](./1x00_linux_fundamentals/learning_M1_P1.md) |
-| **P2** | The Shell Operations | Logging, file comparison, mass renaming, data anonymization, cleanup, wait loops, log rotation | [1x01_shell_ops](./1x01_shell_ops) | *coming soon* |
+| **P2** | The Shell Operations | Standard streams, redirections, pipes, process substitution, `grep`, `sed`, `awk`, `xargs`, loops, log analysis | [1x01_shell_ops](./1x01_shell_ops) | [learning_M1_P2](./1x01_shell_ops/learning_M1_P2.md) |
 | **P3** | Identity & Access Management | UID audit, login shells, groups, SSH hardening, password policy, crypto audit, onboarding, sudo config | [1x02_identity_management](./1x02_identity_management) | *coming soon* |
 | **P4** | System Visibility | Processes, zombies, parent/child, signals (TERM/KILL/STOP), listening ports, `/proc`, logs, kernel info | [1x03_system_visibility](./1x03_system_visibility) | *coming soon* |
 | **P5** | Security Automation | Bash scripting, monitoring script (`sentinel`), config file, systemd service & timer, persistence | [1x04_security_automation](./1x04_security_automation) | *coming soon* |
