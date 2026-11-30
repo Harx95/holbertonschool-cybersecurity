@@ -1,10 +1,10 @@
-# 🐧 Linux Security — Module 1
+# Linux Security — Module 1
 
 First module of the Holberton School Cybersecurity specialization. Its goal is **operational fluency on Linux**: filesystem, permissions, users, processes, logs, automation and hardening. Every later module (network, pentest, forensics, cloud…) builds on it.
 
 ---
 
-## 📚 Projects
+## Projects
 
 | # | Project | What it covers | Folder | Learning |
 | :-: | :--- | :--- | :--- | :--- |
@@ -19,7 +19,7 @@ First module of the Holberton School Cybersecurity specialization. Its goal is *
 
 ---
 
-## 🧪 Lab & development environment
+## Lab & development environment
 
 | Item | Setup |
 | :--- | :--- |
@@ -35,10 +35,10 @@ Nothing is fixed by hand on the target. Every action is a script that is **writt
 
 ```mermaid
 flowchart LR
-    A[✍️ Write & test<br/>on Kali] --> B[📤 scp to target]
-    B --> C[▶️ ssh execute]
-    C --> D[🚩 Retrieve flag<br/>scp back]
-    D --> E[📦 git commit & push]
+    A[Write & test<br/>on Kali] --> B[scp to target]
+    B --> C[▶ssh execute]
+    C --> D[Retrieve flag<br/>scp back]
+    D --> E[git commit & push]
 ```
 
 ### Rules followed in every project
@@ -50,7 +50,7 @@ flowchart LR
 
 ---
 
-## 📂 Folder content
+## Folder content
 
 Each project folder contains:
 
