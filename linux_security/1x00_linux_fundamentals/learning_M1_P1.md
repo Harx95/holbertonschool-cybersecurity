@@ -252,23 +252,7 @@ ls -l "$1" | awk 'NR>1 {print $3}' | sort | uniq -c | sort -nr | head -1
 
 ---
 
-## 🔍 9. Revue de tes scripts
-
-| # | Verdict | Remarque |
-|---|---|---|
-| 0 | ✅ | `whoami` affiche l'utilisateur effectif (`id -un` fait pareil) |
-| 1 | ✅ | `-mtime -7` est une interprétation raisonnable de « récemment » |
-| 2 | ✅ | `-Rl` répond bien au besoin |
-| 3 | ⚠️ **Bug latent** | `uniq -c` **avant** `sort` : `uniq` ne fusionne que les lignes **adjacentes**. Ça passe ici parce que `ls` trie par nom (a1…a5, b1…) et que les owners se retrouvent groupés. Avec des noms mélangés, le compte serait faux. La ligne `total 0` produit aussi une entrée vide. Fix : `awk 'NR>1{print $3}' \| sort \| uniq -c \| sort -nr \| head -1` |
-| 4 | ✅ | Tu pourrais ajouter `2>/dev/null` par cohérence |
-| 5 | ✅ | `&&` garantit qu'on ne supprime que si le déverrouillage a réussi |
-| 6 | ✅ | `3775` = sticky + SGID + `rwxrwxr-x` |
-| 7 | 🚨 **Contrainte violée** | L'énoncé interdit les ACL, or tu fais `setfacl`. Le wrapper ne marche que **par accident** : il est créé en `644` (sans x) et c'est le `setfacl …:x` qui ajoute un x via le mask, donc root peut l'exécuter. Fix : `chown root:root` + `chmod 755` sur le wrapper, sudoers en `chmod 440`, et idéalement `visudo -cf` pour valider |
-| 8 | ⚠️ | Variables **non quotées** (`$1`, `$2`) : un chemin avec un espace casse tout. `"$1*.log"` suppose aussi un `/` final : sans lui, on obtient `/var/log/app*.log`. Plus robuste : `"${1%/}/*.log"` |
-
----
-
-## ⚠️ 10. Pièges et erreurs fréquentes
+## ⚠️ 9. Pièges et erreurs fréquentes
 
 - `uniq` sans `sort` avant → comptes faux.
 - Oublier `2>/dev/null` → sortie polluée, et la correction automatique échoue.
@@ -280,21 +264,7 @@ ls -l "$1" | awk 'NR>1 {print $3}' | sort | uniq -c | sort -nr | head -1
 
 ---
 
-## 🎓 11. Côté encadrant
-
-| Question d'étudiant | Explication simple |
-|---|---|
-| « Pourquoi je peux supprimer un fichier qui ne m'appartient pas ? » | Supprimer, c'est modifier la **liste** du dossier → ce sont les droits du dossier qui comptent. |
-| « C'est quoi la différence entre SUID et sudo ? » | SUID : le **binaire** porte le privilège, pour tout le monde. sudo : une **règle** dit qui peut lancer quoi en root, et c'est journalisé. |
-| « Pourquoi pas juste ajouter auditor au groupe root ? » | Moindre privilège : il aurait accès à bien plus qu'un seul fichier. |
-| « Mon script marche en local mais pas sur la cible » | Vérifier le shebang, le `chmod +x`, les fins de ligne (CRLF si édité sous Windows) et les différences d'utilisateur ou de droits. |
-| « find renvoie plein de Permission denied » | C'est stderr → `2>/dev/null`. Expliquer les fd 0/1/2. |
-
-Analogie dev : les permissions, c'est un **middleware d'autorisation**. Le noyau vérifie (owner → group → others) avant chaque accès, comme un `if (user.role …)` avant une route.
-
----
-
-## 🔁 12. Auto-test (café ☕)
+## 🔁 10. Auto-test (café ☕)
 
 <details><summary><b>Q1.</b> Convertis <code>u=rwx,g=rx,o=</code> en octal.</summary>
 
