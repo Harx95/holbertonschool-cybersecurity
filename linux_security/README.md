@@ -13,7 +13,7 @@ First module of the Holberton School Cybersecurity specialization. Its goal is *
 | **P3** | Identity & Access Management | `/etc/passwd`, `/etc/shadow`, hash formats, UID 0 backdoors, dangerous groups, SSH hardening, PAM password policy, key-only onboarding, least-privilege sudo | [1x02_identity_management](./1x02_identity_management) | [learning_M1_P3](./1x02_identity_management/learning_M1_P3.md) |
 | **P4** | System Visibility | Processes (PID, PPID, states, zombies), `/proc`, signals (TERM, KILL, STOP), socket states, port-to-process mapping (`ss`, `lsof`), `journalctl`, text logs, kernel messages | [1x03_system_visibility](./1x03_system_visibility) | [learning_M1_P4](./1x03_system_visibility/learning_M1_P4.md) |
 | **P5** | Security Automation | Self-healing agent (`sentinel`): config files, idempotence, service healing, file integrity with golden copies, port whitelist, JSON logging, systemd service & timer | [1x04_security_automation](./1x04_security_automation) | [learning_M1_P5](./1x04_security_automation/learning_M1_P5.md) |
-| **P6** | Hardening Automation *(capstone)* | Modular hardening tool: identity, SSH, network and system hardening driven by a config file | [1x05_hardening](./1x05_hardening) | *coming soon* |
+| **P6** | Hardening Automation *(capstone)* | Policy to technical controls (STIG/CIS), modular idempotent framework, firewall policy, sysctl, SSH key-only access, PAM password policy & lockout, account cleanup, package hardening, audit report | [1x05_hardening](./1x05_hardening) | [learning_M1_P6](./1x05_hardening/learning_M1_P6.md) |
 
 > Naming: `1x00` = module **1**, project **00** → learning file `learning_M1_P1.md`.
 
