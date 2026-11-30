@@ -1,30 +1,60 @@
-# Linux Security
+# 🐧 Linux Security — Module 1
 
-This directory contains all the Holberton Cybersecurity projects that provided my training in Linux security. Each sub-directory represents a specific project covering a fundamental Linux security concept.
-
-The scripts were developed in a local **Kali Linux** environment and deployed via `scp` into a container simulating the server targeted by the security measures.
-
-Each project was approached with an **Infrastructure as Code (IaC)** mindset.
-
-## Project Structure
-
-Each directory includes:
-* **A README file:** Detailing the specific tasks to be completed.
-* **Captured Flags:** Proof of success within the container generated after a script's execution.
-* **Source Code:** All automation scripts and configuration files.
+First module of the Holberton School Cybersecurity specialization. Its goal is **operational fluency on Linux**: filesystem, permissions, users, processes, logs, automation and hardening. Every later module (network, pentest, forensics, cloud…) builds on it.
 
 ---
 
-## Projects List
+## 📚 Projects
 
-| Project | Description | Link |
-| :--- | :--- | :--- |
-| **Project 0** | Linux Fundamentals | [1x00_linux_fundamentals](https://github.com/Heidge/holbertonschool-cybersecurity/tree/main/linux_security/1x00_linux_fundamentals) |
-| **Project 1** | Shell Operations | [1x01_shell_ops](https://github.com/Heidge/holbertonschool-cybersecurity/tree/main/linux_security/1x01_shell_ops) |
-| **Project 2** | Identity Management | [1x02_identity_management](https://github.com/Heidge/holbertonschool-cybersecurity/tree/main/linux_security/1x02_identity_management) |
-| **Project 3** | System Visibility | [1x03_system_visibility](https://github.com/Heidge/holbertonschool-cybersecurity/tree/main/linux_security/1x03_system_visibility) |
-| **Project 4** | Security Automation | [1x04_security_automation](https://github.com/Heidge/holbertonschool-cybersecurity/tree/main/linux_security/1x04_security_automation) |
-| **Project 5** | Linux Capstone: Hardening Automation | [1x05_hardening](https://github.com/Heidge/holbertonschool-cybersecurity/tree/main/linux_security/1x05_hardening) |
+| # | Project | What it covers | Folder | Learning |
+| :-: | :--- | :--- | :--- | :--- |
+| **P1** | Linux Fundamentals & Security Baseline | FHS, rwx permissions, octal/symbolic, SUID/SGID/Sticky, `find`, `grep`, `chattr`, sudo least privilege, logrotate | [1x00_linux_fundamentals](./1x00_linux_fundamentals) | [learning_M1_P1](./1x00_linux_fundamentals/learning_M1_P1.md) |
+| **P2** | The Shell Operations | Logging, file comparison, mass renaming, data anonymization, cleanup, wait loops, log rotation | [1x01_shell_ops](./1x01_shell_ops) | *coming soon* |
+| **P3** | Identity & Access Management | UID audit, login shells, groups, SSH hardening, password policy, crypto audit, onboarding, sudo config | [1x02_identity_management](./1x02_identity_management) | *coming soon* |
+| **P4** | System Visibility | Processes, zombies, parent/child, signals (TERM/KILL/STOP), listening ports, `/proc`, logs, kernel info | [1x03_system_visibility](./1x03_system_visibility) | *coming soon* |
+| **P5** | Security Automation | Bash scripting, monitoring script (`sentinel`), config file, systemd service & timer, persistence | [1x04_security_automation](./1x04_security_automation) | *coming soon* |
+| **P6** | Hardening Automation *(capstone)* | Modular hardening tool: identity, SSH, network and system hardening driven by a config file | [1x05_hardening](./1x05_hardening) | *coming soon* |
 
-> [!TIP]
-> All scripts are designed to be idempotent and follow security best practices for automated hardening.
+> Naming: `1x00` = module **1**, project **00** → learning file `learning_M1_P1.md`.
+
+---
+
+## 🧪 Lab & development environment
+
+| Item | Setup |
+| :--- | :--- |
+| **Workstation** | Local **Kali Linux** virtual machine |
+| **Targets** | Holberton lab machines (containers simulating production servers, e.g. `00-Legacy-Server`) |
+| **Access** | VPN connection + SSH key authentication (`student` user) |
+| **Editors** | `vi` / `vim` / `nano` |
+| **Version control** | Git: scripts written on Kali, then committed and pushed to this repository |
+
+### Workflow (Infrastructure as Code mindset)
+
+Nothing is fixed by hand on the target. Every action is a script that is **written and tested locally**, **deployed** with `scp` and **executed remotely** with `ssh`.
+
+```mermaid
+flowchart LR
+    A[✍️ Write & test<br/>on Kali] --> B[📤 scp to target]
+    B --> C[▶️ ssh execute]
+    C --> D[🚩 Retrieve flag<br/>scp back]
+    D --> E[📦 git commit & push]
+```
+
+### Rules followed in every project
+
+- Scripts start with `#!/bin/bash` and are executable (`chmod +x`).
+- Some projects require **two-line scripts** (shebang + one command), which forces the use of pipes and `&&`.
+- Clean output only: errors such as `Permission denied` are redirected (`2>/dev/null`) when required.
+- Every file ends with a new line.
+
+---
+
+## 📂 Folder content
+
+Each project folder contains:
+
+- **`README.md`**: the project tasks.
+- **Scripts and config files**: the source code of each task.
+- **`N-flag.txt`**: the flag returned by the lab, proof that the task was validated on the target.
+- **`learning_M1_PX.md`**: a summary of the concepts learned (cheatsheets, diagrams, pitfalls, self-test questions), written in French.
