@@ -1,4 +1,4 @@
-# 🛡️ M1 · P1 — Linux Fundamentals & Security Baseline — Learning
+# M1 · P1 — Linux Fundamentals & Security Baseline — Learning
 
 > **Scénario :** « Toxic Legacy ». Lazy Larry a laissé un serveur plein de chmod 777, de mots de passe en clair, de SUID au hasard et de droits en trop. On audite et on corrige **par scripts déployés** (scp + ssh), jamais à la main.
 
@@ -9,12 +9,12 @@
 
 ---
 
-## 🗺️ 1. Vue d'ensemble : le workflow pro
+## 1. Vue d'ensemble : le workflow pro
 
 ```mermaid
 sequenceDiagram
-    participant K as 💻 Kali (local)
-    participant T as 🖥️ Serveur cible
+    participant K as Kali (local)
+    participant T as Serveur cible
     K->>K: vi script.sh · chmod +x · test local
     K->>T: scp script.sh student@IP:/home/student/
     K->>T: ssh student@IP './script.sh'
@@ -31,11 +31,11 @@ sequenceDiagram
 | `scp user@host:src .` | Copie **depuis** la cible | Même syntaxe, sens inversé |
 | `whoami` | Utilisateur **effectif** | Premier réflexe après un accès : « je suis qui ? » |
 
-> 💡 **Effectif vs réel** : `sudo whoami` affiche `root`. Le processus tourne *en tant que* root, même si c'est toi qui l'as lancé. Garde cette idée en tête pour le SUID.
+> **Effectif vs réel** : `sudo whoami` affiche `root`. Le processus tourne *en tant que* root, même si c'est toi qui l'as lancé. Garde cette idée en tête pour le SUID.
 
 ---
 
-## 📁 2. Arborescence (FHS) : où regarder en sécu
+## 2. Arborescence (FHS) : où regarder en sécu
 
 | Dossier | Contient | Pourquoi ça intéresse un attaquant / défenseur |
 |---|---|---|
@@ -49,7 +49,7 @@ sequenceDiagram
 
 ---
 
-## 🔐 3. Le modèle de permissions
+## 3. Le modèle de permissions
 
 ### Lire une ligne `ls -l`
 
@@ -77,9 +77,9 @@ sequenceDiagram
 | `600` | `u=rw,go=` | Clés privées, secrets |
 | `640` | `u=rw,g=r,o=` | Logs lisibles par un groupe de service |
 | `750` | `u=rwx,g=rx,o=` | Dossier réservé à un groupe |
-| `777` | `a=rwx` | 🚨 **Jamais**. C'est la signature de Larry (CWE-732) |
+| `777` | `a=rwx` | **Jamais**. C'est la signature de Larry (CWE-732) |
 
-### ⚠️ Fichier vs dossier : LE piège
+### Fichier vs dossier : LE piège
 
 | Bit | Sur un **fichier** | Sur un **dossier** |
 |---|---|---|
@@ -87,14 +87,14 @@ sequenceDiagram
 | `w` | Modifier le contenu | **Créer / supprimer / renommer** des entrées (avec `x`) |
 | `x` | Exécuter | **Traverser** (`cd`, accéder aux fichiers dedans) |
 
-> 🔑 **Supprimer un fichier dépend des droits du DOSSIER, pas du fichier.** Un fichier en `444` peut être supprimé par quiconque a `w+x` sur le dossier parent. C'est exactement ce que corrige le sticky bit.
+> **Supprimer un fichier dépend des droits du DOSSIER, pas du fichier.** Un fichier en `444` peut être supprimé par quiconque a `w+x` sur le dossier parent. C'est exactement ce que corrige le sticky bit.
 
 ### Ordre de vérification par le noyau
 
 ```mermaid
 flowchart LR
     A[Accès demandé] --> R{UID = 0 ?}
-    R -- oui --> OK[✅ root passe<br/>sauf exec : il faut au moins un x]
+    R -- oui --> OK[root passe<br/>sauf exec : il faut au moins un x]
     R -- non --> B{Je suis le<br/>propriétaire ?}
     B -- oui --> U[Bits USER uniquement]
     B -- non --> C{Je suis dans<br/>le groupe ?}
@@ -106,7 +106,7 @@ flowchart LR
 
 ---
 
-## ⭐ 4. Les bits spéciaux
+## 4. Les bits spéciaux
 
 Un 4ᵉ chiffre octal se place **devant** les trois autres : `chmod 4755`, `chmod 2775`, `chmod 1777`.
 
@@ -120,13 +120,13 @@ Un 4ᵉ chiffre octal se place **devant** les trois autres : `chmod 4755`, `chmo
 - `S` / `T` majuscule = bit spécial **sans** x, souvent une erreur de config.
 - Exemple célèbre : `/tmp` est en `1777` (`drwxrwxrwt`).
 
-### 🚨 Pourquoi le SUID est dangereux
+### Pourquoi le SUID est dangereux
 
 ```mermaid
 flowchart LR
     S[student lance<br/>/usr/bin/vim-suid] --> P[Le process tourne<br/>en tant que ROOT]
     P --> E[":!/bin/sh" dans vim]
-    E --> X[💀 shell root]
+    E --> X[shell root]
 ```
 
 - Les SUID **légitimes** : `passwd` (doit écrire dans `/etc/shadow`), `sudo`, `su`, `mount`…
@@ -142,7 +142,7 @@ flowchart LR
 
 ---
 
-## 🧊 5. Au-delà de rwx : attributs et ACL
+## 5. Au-delà de rwx : attributs et ACL
 
 ### `chattr`, les attributs étendus (tâche 5)
 
@@ -169,7 +169,7 @@ setfacl -b fichier               # tout retirer
 
 ---
 
-## 🧑‍⚖️ 6. Moindre privilège avec sudo (tâche 7)
+## 6. Moindre privilège avec sudo (tâche 7)
 
 **Problème :** `auditor` doit lire **un** fichier sensible, sans groupe privilégié et sans ACL.
 
@@ -177,10 +177,10 @@ setfacl -b fichier               # tout retirer
 flowchart LR
     A[auditor] -- "sudo audit-read-secret" --> W["/usr/local/bin/audit-read-secret<br/>root:root · 755<br/>cat chemin_EN_DUR"]
     W --> F[/var/www/html/secret_config.php]
-    A -. "❌ sudo cat /etc/shadow" .-> X[refusé par sudoers]
+    A -. "sudo cat /etc/shadow" .-> X[refusé par sudoers]
 ```
 
-| ✅ Bon | 🚨 Mauvais |
+| Bon | Mauvais |
 |---|---|
 | `auditor ALL=(root) NOPASSWD: /usr/local/bin/audit-read-secret` | `auditor ALL=(root) NOPASSWD: /bin/cat *`, qui lit n'importe quoi |
 | Chemin **en dur** dans le wrapper | Wrapper qui prend `$1` en argument |
@@ -191,7 +191,7 @@ flowchart LR
 
 ---
 
-## 📜 7. Logs et logrotate (tâche 8)
+## 7. Logs et logrotate (tâche 8)
 
 - **SGID sur `/var/log/app`** : tout fichier créé, même par root, appartient au groupe `www-data`.
 - **logrotate** recrée les fichiers après rotation. La directive `create` fixe leurs droits :
@@ -206,7 +206,7 @@ flowchart LR
 
 ---
 
-## ⌨️ 8. Cheatsheet
+## 8. Cheatsheet
 
 ### `find`
 
@@ -252,7 +252,7 @@ ls -l "$1" | awk 'NR>1 {print $3}' | sort | uniq -c | sort -nr | head -1
 
 ---
 
-## ⚠️ 9. Pièges et erreurs fréquentes
+## 9. Pièges et erreurs fréquentes
 
 - `uniq` sans `sort` avant → comptes faux.
 - Oublier `2>/dev/null` → sortie polluée, et la correction automatique échoue.
@@ -264,7 +264,7 @@ ls -l "$1" | awk 'NR>1 {print $3}' | sort | uniq -c | sort -nr | head -1
 
 ---
 
-## 🔁 10. Auto-test (café ☕)
+## 10. Auto-test (café)
 
 <details><summary><b>Q1.</b> Convertis <code>u=rwx,g=rx,o=</code> en octal.</summary>
 
