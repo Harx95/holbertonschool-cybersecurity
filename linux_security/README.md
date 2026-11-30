@@ -36,7 +36,7 @@ Nothing is fixed by hand on the target. Every action is a script that is **writt
 ```mermaid
 flowchart LR
     A[Write & test<br/>on Kali] --> B[scp to target]
-    B --> C[▶ssh execute]
+    B --> C[ssh execute]
     C --> D[Retrieve flag<br/>scp back]
     D --> E[git commit & push]
 ```
